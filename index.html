@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BUILDING CONTROL SYSTEM</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -98,9 +99,9 @@
 </div>
 
 <!-- ════════ MODAL ════════ -->
-<div class="modal-bg" id="modal">
-  <div class="modal">
-    <h3 id="modalTitle">Check-In</h3>
+<div class="modal-bg" id="modal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h3 id="modalTitle" tabindex="-1">Check-In</h3>
     <div id="modalBody"></div>
     <div class="modal-btns">
       <button class="btn btn-cancel" onclick="closeModal()">Cancel</button>

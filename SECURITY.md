@@ -1,21 +1,26 @@
 # Security Policy
 
-## Supported Versions
+## Supported status
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+Satu-satunya versi yang didukung adalah versi saat ini pada branch `main`. Aplikasi ini masih merupakan prototipe dashboard statis, bukan perangkat kontrol produksi.
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+## Batasan demo
 
-## Reporting a Vulnerability
+- Login, role, dan hak aksi hanya dijalankan di browser.
+- Password demo dan audit browser tidak boleh dianggap autentikasi atau keamanan.
+- Telemetri, alarm, dan respons perintah adalah data simulasi.
+- Data `localStorage` dapat diubah atau dihapus oleh pengguna browser.
+- Jangan menaruh kredensial KNX, PMS/BMS, OAuth, atau secret apa pun di repo atau browser.
 
-Use this section to tell people how to report a vulnerability.
+Untuk integrasi live, gunakan gateway on-premises dan autentikasi/otorisasi server sebagaimana dijelaskan di [INTEGRATION.md](INTEGRATION.md).
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+## Reporting a vulnerability
+
+Laporkan potensi kerentanan melalui private vulnerability reporting GitHub pada repo ini bila tersedia. Sertakan:
+
+1. Dampak dan skenario eksploitasi.
+2. Langkah reproduksi.
+3. Versi/commit yang diuji.
+4. Bukti aman dan terbatasi.
+
+Jangan mempublikasikan credential, data tamu, atau secret dari instalasi nyata dalam laporan. Hindari pengujian terhadap sistem hidup tanpa izin tertulis.
