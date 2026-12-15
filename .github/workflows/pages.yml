@@ -25,10 +25,14 @@ jobs:
       - uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Validate static JavaScript
+        run: |
+          node --check js/app.js
+          node --check js/features.js
       - name: Prepare site files
         run: |
           mkdir _site
-          cp index.html _site/
+          cp index.html favicon.svg _site/
           cp -r css js _site/
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3

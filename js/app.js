@@ -9,6 +9,7 @@ let idleTimeoutId;
 let lastActivityAt = 0;
 const COMMAND_HISTORY_STORAGE_KEY = 'hmi.commandHistory';
 const SHIFT_NOTES_STORAGE_KEY = 'hmi.shiftNotes';
+let modalFocusReturn = null;
 
 function loadLocalRecords(key) {
   try {
@@ -468,6 +469,7 @@ function renderGrid() {
       controls += `<button class="btn btn-ac btn-sm" onclick="toggleMUR(${i})" ${rm.online ? '' : 'disabled title="Controller offline"'}>${rm.mur ? 'MUR ON' : 'MUR OFF'}</button>`;
       if (!rm.online) controls += `<button class="btn btn-edit" onclick="restoreDemoLink(${i})">Restore Link (Demo)</button>`;
       controls += `<button class="btn btn-edit" onclick="openRoomEditor(${i})">Edit</button>`;
+      controls += `<button class="btn btn-cancel btn-sm" onclick="removeRoom(${i})">Remove</button>`;
     }
     controls += '</div>';
 
@@ -768,11 +770,14 @@ function doCheckOut(i) {
 function closeModal() {
   document.getElementById('modal').classList.remove('show');
   document.getElementById('modal').classList.remove('wide');
+  document.getElementById('modal').setAttribute('aria-hidden', 'true');
   const confirmButton = document.getElementById('modalOk');
   confirmButton.hidden = false;
   confirmButton.textContent = 'Confirm';
   confirmButton.onclick = null;
   document.getElementById('modalBody').className = '';
+  if (modalFocusReturn && document.contains(modalFocusReturn)) modalFocusReturn.focus();
+  modalFocusReturn = null;
 }
 
 function toast(msg) {
@@ -781,3 +786,36 @@ function toast(msg) {
   t.classList.add('show');
   setTimeout(() => t.classList.remove('show'), 2500);
 }
+
+const modalElement = document.getElementById('modal');
+const modalObserver = new MutationObserver(() => {
+  if (!modalElement.classList.contains('show')) return;
+  if (modalElement.getAttribute('aria-hidden') !== 'false') {
+    modalFocusReturn = document.activeElement;
+  }
+  modalElement.setAttribute('aria-hidden', 'false');
+  document.getElementById('modalTitle')?.focus();
+});
+modalObserver.observe(modalElement, { attributes: true, attributeFilter: ['class'] });
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && modalElement.classList.contains('show')) {
+    closeModal();
+    return;
+  }
+  if (event.key !== 'Tab' || !modalElement.classList.contains('show')) return;
+
+  const focusable = [...modalElement.querySelectorAll(
+    'button:not([hidden]):not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+  )].filter((element) => element.offsetParent !== null);
+  if (!focusable.length) return;
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
+});
